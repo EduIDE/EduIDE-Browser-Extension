@@ -5,63 +5,35 @@
 (function (root) {
     'use strict';
 
-    // App ids are a contract with each installation's chart values (`appDefinitions.apps.<id>`). The landing page
-    // rejects an `appDef` it does not offer with "Invalid default selection value", so a language is mapped only to an
-    // app that installation actually has. Checked against each installation's live /config.js on 22 Oct 2026.
+    // Template names are a contract with each installation's chart values (`templates.<name>`). A language is mapped
+    // only to a template that installation lists, so the landing page never gets a name it does not know.
+    // Checked against EduIDE-deployment on 2 Dec 2026.
     const TUM_APPS = {
-        Java: 'java-17-latest',
-        Kotlin: 'java-17-latest',
-        C: 'c-latest',
-        'C++': 'c-latest',
-        JavaScript: 'javascript-latest',
-        TypeScript: 'javascript-latest',
-        Python: 'python-latest',
-        Rust: 'rust-latest',
-        OCaml: 'ocaml-latest'
+        Java: 'java-17-standalone',
+        Kotlin: 'java-17-standalone',
+        C: 'c-standalone',
+        'C++': 'c-standalone',
+        JavaScript: 'javascript-standalone',
+        TypeScript: 'javascript-standalone',
+        Python: 'python-standalone'
     };
 
     const INSTALLATIONS = {
         tum: {
             label: 'TUM',
-            url: 'https://eduide.artemis.cit.tum.de/',
-            apps: TUM_APPS,
-            note: 'Sessions are ephemeral: changes are lost when the session ends unless you push them.'
+            url: 'https://eduide.aet.cit.tum.de/',
+            apps: TUM_APPS
         },
-        staging: {
-            label: 'TUM staging',
-            url: 'https://staging.eduide.student.k8s.aet.cit.tum.de/',
-            apps: TUM_APPS,
-            note: 'Sessions are ephemeral.'
-        },
-        bonn: {
-            label: 'Bonn',
-            url: 'https://bonn.eduide.aet.cit.tum.de/',
-            apps: { JavaScript: 'javascript-latest', TypeScript: 'javascript-latest' },
-            note: 'Offers JavaScript only.'
-        },
-        mannheim: {
-            label: 'Mannheim',
-            url: 'https://mannheim.eduide.aet.cit.tum.de/',
-            apps: {},
-            note: 'Its Java 25 image ships without Scorpio, so the repository is not cloned automatically.'
-        },
-        cluster: {
-            label: 'Local cluster',
-            url: 'https://eduide.localhost/',
-            apps: { Java: 'java-17-latest', Kotlin: 'java-17-latest' },
-            note: 'The kind cluster from local-eduide-cloud (./up.sh). Ephemeral sessions, like TUM, without a login.'
-        },
-        local: {
-            label: 'Local portal',
-            url: 'http://localhost:3100/',
-            apps: { Java: 'java-17-latest', Kotlin: 'java-17-latest' },
-            note: 'Needs local-eduide-portal (node server.mjs) and Docker. Unknown languages fall back to Java 17.'
+        demo: {
+            label: 'Demo',
+            url: 'https://demo.eduide.aet.cit.tum.de/',
+            apps: { ...TUM_APPS, Rust: 'rust-standalone', Go: 'go-standalone' }
         },
         custom: {
             label: 'Custom',
             url: '',
             apps: {},
-            note: 'Use Detect images or overrides to preselect languages.'
+            note: 'Languages preselect a template only after you add overrides under Advanced.'
         }
     };
 

@@ -120,3 +120,9 @@ td:last-child {
 #status {
     color: var(--muted);
 }
+
+#advanced > summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 8px 0;
+}

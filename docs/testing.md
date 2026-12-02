@@ -6,10 +6,10 @@ Suggested public repositories, all small enough to clone quickly:
 
 | Repository | GitHub language | Preselected image (TUM) |
 |---|---|---|
-| `spring-guides/gs-rest-service` | Java | `java-17-latest` |
-| `pallets/itsdangerous` | Python | `python-latest` |
-| `rust-lang/rustlings` | Rust | `rust-latest` |
-| `sindresorhus/slugify` | JavaScript | `javascript-latest` |
+| `spring-guides/gs-rest-service` | Java | `java-17-standalone` |
+| `pallets/itsdangerous` | Python | `python-standalone` |
+| `rust-lang/rustlings` | Rust | none on TUM, `rust-standalone` on Demo |
+| `sindresorhus/slugify` | JavaScript | `javascript-standalone` |
 | `octocat/Hello-World` | none | none, the landing page asks |
 
 ### 1. The menu item
@@ -28,17 +28,12 @@ Open `https://github.com/spring-guides/gs-rest-service` → **<> Code**.
 Click **Open in EduIDE**.
 
 - [ ] A new tab opens right next to the GitHub tab, at
-  `https://eduide.artemis.cit.tum.de/?appDef=java-17-latest&gitUri=https%3A%2F%2Fgithub.com%2Fspring-guides%2Fgs-rest-service.git`.
+  `https://eduide.aet.cit.tum.de/?appDef=java-17-standalone&gitUri=https%3A%2F%2Fgithub.com%2Fspring-guides%2Fgs-rest-service.git`.
 - [ ] The menu closes.
-- [ ] **Before each repository on TUM:** make sure no earlier test session with the same image is still running (see
-  Troubleshooting, "repository from an earlier test").
 - [ ] Log in with Keycloak. You return to the landing page with the URL parameters still in place.
-- [ ] **Expected today:** the landing page shows the language picker instead of starting at once. It starts
-  automatically only for Artemis links, which carry an `artemisToken`. Pick **Java 17**. (A proposed landing-page
-  change replaces this with a one-click confirmation.)
+- [ ] The landing page starts the session with the template from the link, or asks for one when the link has none.
 - [ ] The IDE opens. Within a few seconds the Explorer shows the repository at the workspace root, and
   `git remote -v` in the terminal shows `https://github.com/spring-guides/gs-rest-service.git`.
-- [ ] Note that TUM sessions are ephemeral: unpushed changes are gone after the session ends.
 
 Repeat with one or two of the other repositories. `octocat/Hello-World` has no language, so its link carries no
 `appDef`.
@@ -72,29 +67,24 @@ On any page of a repository, click the toolbar icon.
 
 Switch the branch picker to a non-default branch and open the Code menu, then the popup.
 
-- [ ] The popup shows that branch and says the default branch is cloned. That is today's behaviour: Scorpio has no
-  branch support.
-- [ ] With **Options → Experimental → Send the selected branch as gitRef** enabled, the launch URL also carries
-  `gitRef=<branch>`. The landing page ignores it until it and Scorpio support a branch.
+- [ ] The popup shows that branch and says the default branch is cloned. That is today's behaviour.
+- [ ] With **Options → Advanced → Experimental → Send the selected branch as gitRef** enabled, the launch URL also carries
+  `gitRef=<branch>`. A session gets it only when the template allows `GIT_REF`.
 
 ### 6. Settings
 
-- [ ] **Bonn** preselects only JavaScript/TypeScript. A Java repository's link carries no `appDef`, so Bonn does not
-  show "Invalid default selection value".
-- [ ] Overrides: `{ "Kotlin": "", "Go": "java-17-latest" }` updates the table below the text box. Invalid JSON shows an
+- [ ] The list offers exactly **TUM**, **Demo** and **Custom**. Everything else is under **Advanced**, closed by
+  default.
+- [ ] **TUM** has no Rust template: a Rust repository's link carries no `appDef`. On **Demo** it carries
+  `rust-standalone`.
+- [ ] Overrides: `{ "Kotlin": "", "Go": "java-17-standalone" }` updates the table below the text box. Invalid JSON shows an
   error and is not saved.
 - [ ] **Custom** refuses to save without an http(s) address.
-- [ ] **Detect images** on TUM asks for permission to read `eduide.artemis.cit.tum.de`, then lists its apps and shows
+- [ ] **Detect images** on TUM asks for permission to read `eduide.aet.cit.tum.de`, then lists its apps and shows
   "Using the images detected on …". **Use the built-in list** returns to the built-in mapping.
 - [ ] After removing and re-adding the extension, the settings page opens by itself.
 
-### 7. A local EduIDE
-
-See [Local deployments](development.md#local-deployments). With **Local cluster** selected, open
-[`spethso/EduIDE-GitHub-Extension-Test`](https://github.com/spethso/EduIDE-GitHub-Extension-Test) →
-**Open in EduIDE** → pick **Java 17** on the landing page. The IDE opens with the repository cloned.
-
-### 8. Git hosts announced by the installation
+### 7. Git hosts announced by the installation
 
 Select an EduIDE with Git accounts in the options.
 

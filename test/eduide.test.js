@@ -120,9 +120,9 @@ test('parseLanguageLabel strips the percentage and ignores Other', () => {
 
 test('the TUM launch URL preselects the image and clones over HTTPS', () => {
     const url = EduIDE.buildLaunchUrl(settings(), { nwo: 'octocat/Hello-World', language: 'Java', ref: 'main' });
-    assert.equal(new URL(url).origin, 'https://eduide.artemis.cit.tum.de');
+    assert.equal(new URL(url).origin, 'https://eduide.aet.cit.tum.de');
     assert.deepEqual(params(url), {
-        appDef: 'java-17-latest',
+        appDef: 'java-17-standalone',
         gitUri: 'https://github.com/octocat/Hello-World.git'
     });
 });
@@ -133,22 +133,24 @@ test('an unmapped language leaves the choice to the landing page', () => {
     assert.equal(params(url).gitUri, 'https://github.com/golang/example.git');
 });
 
-test('each installation only preselects apps it offers', () => {
-    const facts = { nwo: 'o/r', language: 'Java' };
-    assert.equal(params(EduIDE.buildLaunchUrl(settings({ installation: 'bonn' }), facts)).appDef, undefined);
-    assert.equal(params(EduIDE.buildLaunchUrl(settings({ installation: 'bonn' }), { ...facts, language: 'TypeScript' })).appDef, 'javascript-latest');
-    assert.equal(params(EduIDE.buildLaunchUrl(settings({ installation: 'mannheim' }), facts)).appDef, undefined);
-    assert.ok(EduIDE.buildLaunchUrl(settings({ installation: 'local' }), facts).startsWith('http://localhost:3100/?'));
-    const cluster = EduIDE.buildLaunchUrl(settings({ installation: 'cluster' }), facts);
-    assert.ok(cluster.startsWith('https://eduide.localhost/?'));
-    assert.equal(params(cluster).appDef, 'java-17-latest');
+test('each installation only preselects templates it offers', () => {
+    const rust = { nwo: 'o/r', language: 'Rust' };
+    assert.deepEqual(Object.keys(EduIDE.INSTALLATIONS), ['tum', 'demo', 'custom']);
+    assert.equal(params(EduIDE.buildLaunchUrl(settings(), rust)).appDef, undefined);
+    const demo = EduIDE.buildLaunchUrl(settings({ installation: 'demo' }), rust);
+    assert.ok(demo.startsWith('https://demo.eduide.aet.cit.tum.de/?'));
+    assert.equal(params(demo).appDef, 'rust-standalone');
+});
+
+test('an installation removed from the list is an error, not a silent TUM', () => {
+    assert.equal(EduIDE.resolveInstallation(settings({ installation: 'bonn' })).unknown, true);
 });
 
 test('overrides add and remove mappings', () => {
     const custom = settings({ overrides: { Kotlin: '', Go: 'java-17-latest' } });
     assert.equal(EduIDE.appDefFor(custom, 'Kotlin'), undefined);
     assert.equal(EduIDE.appDefFor(custom, 'Go'), 'java-17-latest');
-    assert.equal(EduIDE.appDefFor(custom, 'Java'), 'java-17-latest');
+    assert.equal(EduIDE.appDefFor(custom, 'Java'), 'java-17-standalone');
     assert.equal(EduIDE.appDefFor(custom, undefined), undefined);
 });
 
@@ -250,7 +252,7 @@ test('detected apps replace the built-in list for that address only', () => {
     assert.equal(EduIDE.appDefFor(custom, 'Java'), 'java-17-latest');
     assert.equal(EduIDE.appDefFor(custom, 'Python'), undefined);
     assert.equal(EduIDE.resolveInstallation(custom).detectedAt, '2026-10-22T00:00:00Z');
-    assert.equal(EduIDE.appDefFor(settings({ detected }), 'Python'), 'python-latest', 'TUM keeps its built-in list');
+    assert.equal(EduIDE.appDefFor(settings({ detected }), 'Python'), 'python-standalone', 'TUM keeps its built-in list');
     assert.equal(EduIDE.appDefFor({ ...custom, overrides: { Python: 'p' } }, 'Python'), 'p', 'overrides still win');
 });
 
