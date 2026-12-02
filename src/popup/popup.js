@@ -95,7 +95,7 @@
             return;
         }
         showMessage(
-            facts.isPublic === false ? 'Private repository: EduIDE will ask you to sign in to GitHub to clone it.' : ''
+            facts.isPublic === false ? 'Private repository: EduIDE asks you to connect your Git account to open it.' : ''
         );
         $('url').textContent = url;
         $('url-details').hidden = false;

@@ -14,7 +14,7 @@
     const MENU_LIST = '[data-component="AnchoredOverlay"] ul[aria-label="Repository actions"]';
     const MENU_ITEM = ':scope > li[data-component="ActionList.Item"]';
     const LABEL = 'Open in EduIDE';
-    const PRIVATE_HINT = 'Private repository: EduIDE will ask you to sign in to GitHub to clone it';
+    const PRIVATE_HINT = 'Private repository: EduIDE asks you to connect your Git account to open it';
     // A small padlock after the label, in the label's own colour.
     const LOCK =
         '<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12" style="margin-left:6px;vertical-align:-1px;fill:currentColor">' +
@@ -131,8 +131,8 @@
         control.removeAttribute('aria-labelledby');
         control.removeAttribute('aria-describedby');
 
-        // Private repositories open like public ones: the link carries no credentials, and Scorpio
-        // asks the student to sign in to GitHub inside the session before it clones.
+        // Private repositories open like public ones: the link carries no credentials, and the EduIDE
+        // landing page asks the student to connect their Git account before the session starts.
         const isPrivate = facts?.isPublic === false;
         if (isPrivate) {
             label.insertAdjacentHTML('beforeend', LOCK);
