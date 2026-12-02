@@ -22,6 +22,13 @@
                         Address of the landing page
                         <input id="custom-url" type="url" placeholder="https://eduide.example.org/" />
                     </label>
+                </fieldset>
+
+                <details id="advanced">
+                    <summary>Advanced</summary>
+
+                <fieldset>
+                    <legend>Detect images</legend>
                     <div class="detect">
                         <button type="button" id="detect">Detect images</button>
                         <button type="button" id="forget" class="link" hidden>Use the built-in list</button>
@@ -41,7 +48,7 @@
                         App ids must exist on the installation, or the landing page shows "Invalid default selection
                         value".
                     </p>
-                    <textarea id="overrides" rows="5" spellcheck="false" placeholder='{ "Kotlin": "", "Go": "java-17-latest" }'></textarea>
+                    <textarea id="overrides" rows="5" spellcheck="false" placeholder='{ "Kotlin": "", "Go": "java-17-standalone" }'></textarea>
                     <p id="overrides-error" class="message" hidden></p>
                     <table>
                         <thead>
@@ -87,6 +94,7 @@
                         default branch.
                     </label>
                 </fieldset>
+                </details>
 
                 <div class="actions">
                     <button type="submit" class="primary">Save</button>

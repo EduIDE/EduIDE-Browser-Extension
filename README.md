@@ -37,24 +37,17 @@ A padlock after the menu item marks a private repository.
 
 ## Choosing the EduIDE
 
-The settings page opens by itself after a fresh install, so the first decision is which EduIDE to open. Later:
-right-click the toolbar icon → **Options**, or the **Settings** link in the popup. The popup also has an **EduIDE**
-drop-down for switching quickly.
+The settings page opens by itself after a fresh install. Later: right-click the toolbar icon → **Options**, or the
+**Settings** link in the popup. The popup also has an **EduIDE** drop-down for switching quickly.
 
-| Option | Address | Images preselected |
+| Option | Address | Templates preselected |
 |---|---|---|
-| TUM (default) | `eduide.artemis.cit.tum.de` | Java, Kotlin, C, C++, JavaScript, TypeScript, Python, Rust, OCaml |
-| TUM staging | `staging.eduide.student.k8s.aet.cit.tum.de` | as TUM |
-| Bonn | `bonn.eduide.aet.cit.tum.de` | JavaScript, TypeScript |
-| Mannheim | `mannheim.eduide.aet.cit.tum.de` | none |
-| Local cluster | `eduide.localhost` | Java, Kotlin. A local kind deployment of EduIDE Cloud (see [development](docs/development.md#local-deployments)) |
-| Local portal | `localhost:3100` | Java, Kotlin. A Docker stand-in for the landing page (see [development](docs/development.md#local-deployments)) |
-| Custom | any address you enter | only your overrides, until you detect them |
+| TUM (default) | `eduide.aet.cit.tum.de` | Java, Kotlin, C, C++, JavaScript, TypeScript, Python |
+| Demo | `demo.eduide.aet.cit.tum.de` | as TUM, plus Rust and Go |
+| Custom | any address you enter | none, until you add overrides |
 
-**Detect images** reads the selected installation's `/config.js` and builds the language → image list from the apps it
-really offers. Chrome asks once for permission to read that site, which is why the extension has
-`optional_host_permissions` and no host access by default. The detected list replaces the built-in one for that
-address; **Use the built-in list** undoes it. Overrides apply on top of either.
+Everything else sits under **Advanced** on the settings page and is not needed for normal use: detecting images,
+language overrides, extra Git hosts, the Git hosts the installation announces, and the experimental branch option.
 
 ## Supported hosts
 
@@ -73,7 +66,7 @@ is known and the landing page asks for it.
 - **Gitea and Forgejo:** `/<owner>/<repo>`; the branch, tag or commit comes from `/src/branch/<ref>`,
   `/src/tag/<ref>` or `/src/commit/<sha>`.
 
-To add a self-hosted server, open **Options → Git hosts** and add one line per server, `git.example.org gitlab` or
+To add a self-hosted server, open **Options → Advanced → Git hosts** and add one line per server, `git.example.org gitlab` or
 `code.example.org gitea` (Forgejo is `gitea`). A server on a port other than 443 is `git.example.org:8443 gitlab`.
 The EduIDE installation must also list the host in its `allowedHosts`, or the landing page refuses the link.
 
@@ -81,7 +74,7 @@ The EduIDE installation must also list the host in its `allowedHosts`, or the la
 
 An EduIDE with Git accounts publishes the Git hosts it can connect. The extension reads that list for the selected
 EduIDE, so its button also works on those hosts, for example a self-hosted GitLab, without manual setup.
-**Options → Git hosts from the installation** shows the list and a **Refresh** button. Manual hosts win over announced
+**Options → Advanced → Git hosts from the installation** shows the list and a **Refresh** button. Manual hosts win over announced
 ones.
 
 ## Permissions and privacy
@@ -118,7 +111,7 @@ It makes no GitHub API calls. Apart from the two optional reads above, it only o
 - **The default branch is cloned.** The experimental `gitRef` option only prepares for branch support.
 - **Branch names with a slash** on GitLab and Gitea are cut at the slash, and a GitLab group page outside `/groups`
   looks like a project.
-- **The built-in template lists** were last checked on 22 Oct 2026.
+- **The built-in template lists** were last checked on 2 Dec 2026.
 - Firefox and Safari are not supported.
 
 ## More

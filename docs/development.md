@@ -73,21 +73,6 @@ The options page reads `gitProviders` from the installation's public `GET /api/v
   is off) is stored as an empty list.
 - The request is sent without credentials and needs the optional host permission of that one EduIDE origin.
 
-## Local deployments
-
-The **Local cluster** and **Local portal** options target two setups for testing without a shared installation. Their
-scripts are not part of this repository yet.
-
-- **Local cluster** (`https://eduide.localhost/`): a one-node kind cluster running the real operator, REST service and
-  landing page from [EduIDE-Helm](https://github.com/EduIDE/EduIDE-Helm), with ephemeral sessions like TUM and no
-  login. TLS comes from [mkcert](https://github.com/FiloSottile/mkcert), so run `mkcert -install` once and restart
-  Chrome.
-- **Local portal** (`http://localhost:3100/`): a small Node server that starts `ghcr.io/eduide/eduide/java-17:latest`
-  in Docker with the same environment the landing page would give a session. Every language opens in Java 17.
-
-Until [EduIDE/EduIDE-Cloud#147](https://github.com/EduIDE/EduIDE-Cloud/pull/147) is deployed, an ephemeral installation
-reopens your first repository's session when you open a second one with the same image.
-
 ## CI and release
 
 - `.github/workflows/ci.yml` runs on every pull request and on `main`: unit tests, the version check, and the
