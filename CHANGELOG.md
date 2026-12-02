@@ -2,7 +2,9 @@
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-02
+## [0.1.0] - 2026-12-02
+
+First release.
 
 - The toolbar button opens GitLab and Gitea/Forgejo repositories; self-hosted servers are added under **Options → Git hosts** ([#2](https://github.com/EduIDE/EduIDE-Browser-Extension/pull/2))
 - The button works on the Git hosts an EduIDE installation announces, read from its public status page ([#3](https://github.com/EduIDE/EduIDE-Browser-Extension/pull/3))
