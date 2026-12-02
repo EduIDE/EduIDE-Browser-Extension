@@ -1,6 +1,6 @@
 # Manual test plan
 
-Run `npm test` first. Then load the extension unpacked (see the [README](../README.md#install-from-source)) and go through the list.
+Run `npm test` first. Then load the extension unpacked (see the [README](../README.md#install)) and go through the list.
 
 Suggested public repositories, all small enough to clone quickly:
 

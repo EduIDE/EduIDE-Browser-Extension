@@ -11,16 +11,20 @@ session.
 Status: experimental. Chrome and Edge 116 or newer. Not in the Chrome Web Store yet, see
 [docs/publishing.md](docs/publishing.md).
 
-## Install from source
+## Install
 
-1. Download this repository (**<> Code → Download ZIP**, then unpack) or clone it.
+1. Download [open-in-eduide.zip](https://github.com/EduIDE/EduIDE-Browser-Extension/releases/latest/download/open-in-eduide.zip)
+   from the latest release and unpack it. Keep the folder: the browser loads the extension from there.
 2. Open `chrome://extensions` (Edge: `edge://extensions`).
 3. Turn on **Developer mode** (top right).
-4. **Load unpacked** → select the folder that contains `manifest.json`.
+4. **Load unpacked** → select the unpacked folder (the one that contains `manifest.json`).
 5. Pin the extension (puzzle icon → pin "Open in EduIDE").
 6. Reload any GitHub tab that was already open.
 
 The settings page opens by itself after the install. Choose your EduIDE there.
+
+To update, download the new zip, unpack it over the old folder and click the reload icon on the extension's card.
+To run from source, load a clone of this repository the same way.
 
 ## Use
 

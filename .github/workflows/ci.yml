@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Unit tests
+        run: npm test
+
+      - name: manifest.json and package.json state the same version
+        run: |
+          set -euo pipefail
+          m=$(jq -r .version manifest.json)
+          p=$(jq -r .version package.json)
+          if [[ "$m" != "$p" ]]; then
+            echo "::error::manifest.json says $m, package.json says $p"
+            exit 1
+          fi
+          echo "version=$m" >> "$GITHUB_ENV"
+
+      - name: Package
+        run: npm run zip
+
+      # The folder, not the zip: GitHub zips an artifact itself, and the download then unpacks straight to a
+      # folder that "Load unpacked" accepts.
+      - name: Unpack for the artifact
+        run: unzip -q open-in-eduide.zip -d package
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: open-in-eduide-${{ env.version }}-${{ github.sha }}
+          path: package
+          if-no-files-found: error
+          retention-days: 30

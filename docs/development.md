@@ -4,7 +4,7 @@ Plain JavaScript, Manifest V3, no build step and no dependencies.
 
 ## Run from source
 
-1. Load the folder unpacked, see the [README](../README.md#install-from-source).
+1. Load the folder unpacked, see the [README](../README.md#install).
 2. After a change: click the reload icon on the extension's card in `chrome://extensions`, then reload the Git tab.
    The popup footer shows the loaded version.
 
@@ -88,9 +88,11 @@ scripts are not part of this repository yet.
 Until [EduIDE/EduIDE-Cloud#147](https://github.com/EduIDE/EduIDE-Cloud/pull/147) is deployed, an ephemeral installation
 reopens your first repository's session when you open a second one with the same image.
 
-## Release
+## CI and release
 
-1. Raise `version` in `manifest.json` and `package.json`.
-2. `npm test`, then the [manual test plan](testing.md).
-3. `npm run zip` writes `open-in-eduide.zip` (manifest, icons, `src`).
-4. Publish the zip, see [publishing.md](publishing.md).
+- `.github/workflows/ci.yml` runs on every pull request and on `main`: unit tests, the version check, and the
+  packaged folder as an artifact of the run (kept 30 days, download needs a GitHub login).
+- `.github/workflows/release.yml` is started by hand with a version. It needs that version in `manifest.json` and
+  `package.json` and a `## [X.Y.Z]` section in `CHANGELOG.md`, then creates the GitHub Release `vX.Y.Z` with
+  `open-in-eduide.zip` attached. The steps are in `.claude/skills/release/SKILL.md`.
+- The store upload is manual, see [publishing.md](publishing.md).
