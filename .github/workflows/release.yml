@@ -1,0 +1,67 @@
+# Manual release. Run it after the release pull request (version bump and
+# CHANGELOG section) is merged. It tests, packages, drafts the GitHub Release
+# from the CHANGELOG section, attaches the zip and then publishes the release,
+# which creates the tag vX.Y.Z. Nothing releases on push to main.
+
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "X.Y.Z, without a leading v (a browser accepts no -rc versions)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    uses: EduIDE/.github/.github/workflows/release.yml@main
+    with:
+      version: ${{ inputs.version }}
+      tag_prefix: "v"
+      version_check: |
+        for f in manifest.json package.json; do
+          got=$(jq -r .version "$f")
+          if [[ "$got" != "$VERSION" ]]; then
+            echo "::error file=$f::version is '$got', expected '$VERSION'. Bump it in the release pull request first."
+            exit 1
+          fi
+        done
+
+  package:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.sha }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm test
+
+      - run: npm run zip
+
+      # One fixed file name, so releases/latest/download/open-in-eduide.zip always points at the newest release.
+      - name: Attach the zip to the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: gh release upload "$TAG" open-in-eduide.zip --repo "$GITHUB_REPOSITORY" --clobber
+
+  publish-release:
+    needs: [release, package]
+    permissions:
+      contents: write
+    uses: EduIDE/.github/.github/workflows/release-publish.yml@main
+    with:
+      tag: ${{ needs.release.outputs.tag }}

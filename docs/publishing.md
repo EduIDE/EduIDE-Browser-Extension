@@ -7,7 +7,7 @@ install it with one click. Nothing here is set up yet.
 
 1. A Chrome Web Store developer account for the group (one-time registration fee, 5 USD), under a shared address
    and not a personal one. A verified publisher (the domain) is shown on the listing.
-2. `npm run zip` and upload `open-in-eduide.zip`.
+2. Upload `open-in-eduide.zip` from the GitHub release.
 3. The listing: short and long description, at least one screenshot (1280x800), the 128 px icon (in `icons/`),
    category "Developer Tools" or "Education".
 4. The privacy form:
@@ -39,5 +39,5 @@ developer account.
 
 ## Until then
 
-Attach `open-in-eduide.zip` to a GitHub release. Students unpack it and load it as described in the README. Developer
-mode stays necessary, and there are no automatic updates.
+Every release has `open-in-eduide.zip` attached; the README links the newest one. Students unpack it and load it in
+developer mode. There are no automatic updates.
