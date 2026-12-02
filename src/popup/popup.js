@@ -49,7 +49,9 @@
         // No content script in this tab: not github.com, or the page was open before the extension was loaded.
         // GitHub is excluded: its private-repository check needs the content script, so reload instead.
         // Only here: a page with a content script, and manual hosts, never wait for the installation.
-        facts = EduIDE.repoFromUrl(tab.url, EduIDE.mergeHosts(settings.hosts, await announcedProviders()));
+        facts =
+            EduIDE.repoFromUrl(tab.url, settings.hosts) ??
+            EduIDE.repoFromUrl(tab.url, EduIDE.mergeHosts(settings.hosts, await announcedProviders()));
         if (!facts || facts.host === 'github.com') {
             showMessage('Open a repository page on a supported Git host. If you are on one, reload it first.');
             return;
@@ -94,8 +96,13 @@
             showMessage(error.message);
             return;
         }
+        // Only GitHub pages say whether a repository is private.
         showMessage(
-            facts.isPublic === false ? 'Private repository: EduIDE asks you to connect your Git account to open it.' : ''
+            facts.isPublic === false
+                ? 'Private repository: EduIDE asks you to connect your Git account to open it.'
+                : facts.isPublic === undefined
+                  ? 'If this repository is private, EduIDE asks you to connect your Git account to open it.'
+                  : ''
         );
         $('url').textContent = url;
         $('url-details').hidden = false;

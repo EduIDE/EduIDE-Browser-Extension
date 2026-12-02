@@ -155,7 +155,8 @@
                 cut = segments.findIndex((segment, i) => i >= 2 && GITLAB_SUBPAGES.has(segment));
             }
             path = cut < 0 ? segments : segments.slice(0, cut);
-            [kind, ref] = cut < 0 ? [] : segments.slice(cut + 1);
+            // With /-/ the page kind follows the dash; older addresses have the kind itself at the cut.
+            [kind, ref] = cut < 0 ? [] : segments.slice(segments[cut] === '-' ? cut + 1 : cut);
             if (kind !== 'tree' && kind !== 'blob') {
                 ref = undefined;
             }

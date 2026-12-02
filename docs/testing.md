@@ -100,7 +100,8 @@ Select an EduIDE with Git accounts in the options.
 
 - [ ] Chrome asks once for access to that EduIDE site. **Git hosts from the installation** then lists display name,
   host and type, with the time of the last refresh.
-- [ ] On a repository page of an announced self-hosted GitLab the toolbar popup shows the repository.
+- [ ] After that (the popup never asks for access itself): on a repository page of an announced self-hosted GitLab the
+  toolbar popup shows the repository.
 - [ ] A host entered under **Git hosts** with another type wins over the announced one.
 - [ ] With the site access denied, or on an EduIDE without Git accounts, the options page reports it and everything
   else works as before.

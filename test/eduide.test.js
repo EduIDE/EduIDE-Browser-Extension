@@ -23,6 +23,7 @@ test('repoFromUrl keeps reading GitHub repositories', () => {
 test('repoFromUrl reads GitLab projects, subgroups and refs', () => {
     assert.deepEqual(EduIDE.repoFromUrl('https://gitlab.com/group/sub/repo', {}), { host: 'gitlab.com', nwo: 'group/sub/repo', ref: undefined });
     assert.deepEqual(EduIDE.repoFromUrl('https://gitlab.com/group/sub/repo/-/tree/dev/src', {}), { host: 'gitlab.com', nwo: 'group/sub/repo', ref: 'dev' });
+    assert.deepEqual(EduIDE.repoFromUrl('https://gitlab.com/group/repo/tree/dev/src', {}), { host: 'gitlab.com', nwo: 'group/repo', ref: 'dev' });
     assert.equal(EduIDE.repoFromUrl('https://gitlab.com/group/repo/-/blob/v1.0/README.md', {}).ref, 'v1.0');
     assert.equal(EduIDE.repoFromUrl('https://gitlab.com/group/repo/-/issues', {}).ref, undefined);
     assert.equal(EduIDE.repoFromUrl('https://gitlab.com/group/repo.git', {}).nwo, 'group/repo');

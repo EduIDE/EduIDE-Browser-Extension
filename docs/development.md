@@ -69,7 +69,8 @@ The options page reads `gitProviders` from the installation's public `GET /api/v
 
 - Hosts from the network are untrusted: only bare lowercase hostnames and the types `github` and `gitlab` pass.
 - Manual hosts win over announced ones, built-in hosts win over both.
-- A failed or missing answer changes nothing; only the options page reports it.
+- A failed request changes nothing; only the options page reports it. An answer without `gitProviders` (the feature
+  is off) is stored as an empty list.
 - The request is sent without credentials and needs the optional host permission of that one EduIDE origin.
 
 ## Local deployments
