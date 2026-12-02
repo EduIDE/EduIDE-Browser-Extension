@@ -33,13 +33,29 @@
         render();
     });
 
+    // Hosts the installation announces. No permission prompt here: the popup uses what the options page already
+    // allowed and the cache, and stays silent when there is nothing.
+    async function announcedProviders() {
+        const url = EduIDE.statusUrl(EduIDE.resolveInstallation(settings).url);
+        const allowed = url && (await chrome.permissions.contains({ origins: [`${new URL(url).origin}/*`] }));
+        const fetchFn = allowed ? fetch : () => Promise.reject(new Error('no host permission'));
+        return (await EduIDE.loadGitProviders(url, chrome.storage.local, fetchFn)).providers;
+    }
+
     let facts;
     try {
         facts = await chrome.tabs.sendMessage(tab.id, { type: 'eduide:facts' });
     } catch {
         // No content script in this tab: not github.com, or the page was open before the extension was loaded.
-        showMessage('Open a GitHub repository page. If you are on one, reload it first.');
-        return;
+        // GitHub is excluded: its private-repository check needs the content script, so reload instead.
+        // Only here: a page with a content script, and manual hosts, never wait for the installation.
+        facts =
+            EduIDE.repoFromUrl(tab.url, settings.hosts) ??
+            EduIDE.repoFromUrl(tab.url, EduIDE.mergeHosts(settings.hosts, await announcedProviders()));
+        if (!facts || facts.host === 'github.com') {
+            showMessage('Open a repository page on a supported Git host. If you are on one, reload it first.');
+            return;
+        }
     }
     if (!facts) {
         showMessage('This GitHub page is not a repository.');
@@ -59,9 +75,9 @@
         if (installation.id === 'custom' && installation.url) {
             $('installation').selectedOptions[0].textContent = `Custom · ${installation.url}`;
         }
-        $('repo').textContent = `${facts.nwo}${facts.isPublic === false ? ' (private)' : ''}`;
-        $('language').textContent = facts.language ?? 'unknown (open the repository root once)';
-        $('app').textContent = appDef ?? 'chosen on the landing page';
+        $('repo').textContent = `${facts.host ? `${facts.host}/` : ''}${facts.nwo}${facts.isPublic === false ? ' (private)' : ''}`;
+        $('language').textContent = facts.language ?? 'unknown (the landing page asks)';
+        $('app').textContent = appDef ?? 'not preselected';
         $('ref').textContent = facts.ref
             ? settings.sendRef
                 ? `${facts.ref} (sent as gitRef)`
@@ -74,17 +90,20 @@
         url = undefined;
         $('open').disabled = true;
         $('url-details').hidden = true;
-        if (facts.isPublic === false) {
-            showMessage('Private repositories are not supported yet.');
-            return;
-        }
         try {
             url = EduIDE.buildLaunchUrl(settings, facts);
         } catch (error) {
             showMessage(error.message);
             return;
         }
-        showMessage('');
+        // Only GitHub pages say whether a repository is private.
+        showMessage(
+            facts.isPublic === false
+                ? 'Private repository: EduIDE asks you to connect your Git account to open it.'
+                : facts.isPublic === undefined
+                  ? 'If this repository is private, EduIDE asks you to connect your Git account to open it.'
+                  : ''
+        );
         $('url').textContent = url;
         $('url-details').hidden = false;
         $('open').disabled = false;

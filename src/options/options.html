@@ -52,10 +52,38 @@
                 </fieldset>
 
                 <fieldset>
+                    <legend>Git hosts</legend>
+                    <p class="note">
+                        The toolbar button opens repositories on github.com, gitlab.com and codeberg.org. Add a
+                        self-hosted server with one line each, <code>host gitlab</code> or <code>host gitea</code>
+                        (Forgejo counts as Gitea). The EduIDE installation must also allow the host.
+                    </p>
+                    <textarea id="hosts" rows="3" spellcheck="false" placeholder="git.example.org gitlab&#10;code.example.org gitea"></textarea>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Git hosts from the installation</legend>
+                    <p class="note">
+                        EduIDE 3.x announces the Git hosts it connects accounts for. They work like the hosts above,
+                        which win on a conflict. Read-only.
+                    </p>
+                    <table>
+                        <thead>
+                            <tr><th>Name</th><th>Host</th><th>Type</th></tr>
+                        </thead>
+                        <tbody id="providers"></tbody>
+                    </table>
+                    <div class="detect">
+                        <button type="button" id="refresh-providers">Refresh</button>
+                        <span id="providers-status" class="note" role="status"></span>
+                    </div>
+                </fieldset>
+
+                <fieldset>
                     <legend>Experimental</legend>
                     <label class="inline">
                         <input id="send-ref" type="checkbox" />
-                        Send the selected branch as <code>gitRef</code>. Today's landing page ignores it and clones the
+                        Send the selected branch as <code>gitRef</code>. The landing page drops it today and clones the
                         default branch.
                     </label>
                 </fieldset>

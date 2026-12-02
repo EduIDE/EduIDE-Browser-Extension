@@ -1,8 +1,8 @@
 {
     "name": "eduide-github-extension",
-    "version": "0.1.1",
+    "version": "0.3.0",
     "private": true,
-    "description": "Prototype Chrome extension: \"Open in EduIDE\" in GitHub's Code menu.",
+    "description": "Browser extension: opens GitHub, GitLab and Gitea repositories in EduIDE.",
     "license": "MIT",
     "scripts": {
         "test": "node --test test/*.test.js",
