@@ -1,6 +1,6 @@
 {
     "name": "eduide-github-extension",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "private": true,
     "description": "Browser extension: opens GitHub, GitLab and Gitea repositories in EduIDE.",
     "license": "MIT",

@@ -2,9 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-02
+
 - The built-in installations are TUM (`eduide.aet.cit.tum.de`), Demo (`demo.eduide.aet.cit.tum.de`) and Custom; the others are gone. Whoever had one of them selected is asked to choose again
 - Language defaults use the template names of EduIDE 3.x (`java-17-standalone` and so on)
 - The settings page shows only the installation; the rest moved into a closed **Advanced** block
+- Privacy statement and the texts for the Chrome Web Store listing
 
 ## [0.1.0] - 2026-12-02
 

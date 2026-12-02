@@ -119,5 +119,7 @@ It makes no GitHub API calls. Apart from the two optional reads above, it only o
 - [docs/development.md](docs/development.md): layout, tests, how the extension reads GitHub, the launch link, release.
 - [docs/testing.md](docs/testing.md): the manual test plan.
 - [docs/publishing.md](docs/publishing.md): what is needed for a one-click install.
+- [docs/store-listing.md](docs/store-listing.md): the texts for the Chrome Web Store listing.
+- [PRIVACY.md](PRIVACY.md): the privacy statement.
 
 License: [MIT](LICENSE).
